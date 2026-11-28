@@ -15,20 +15,27 @@ class ApplicationServerTest {
     @Test
     void healthEndpointRespondsWithoutDatabaseAndIncludesCorsForAllowedOrigin() throws Exception {
         int port = freePort();
-        try (ApplicationServer server = new ApplicationServer(port, "https://conexao.vercel.app")) {
+        try (ApplicationServer server = new ApplicationServer(port,
+                "https://conexao.vercel.app,https://www.conexaosolidaria.org")) {
             server.start();
             HttpResponse<String> response = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/health"))
                     .header("Origin", "https://conexao.vercel.app").GET().build(), HttpResponse.BodyHandlers.ofString());
             assertEquals(200, response.statusCode());
             assertEquals("{\"status\":\"ok\"}", response.body());
             assertEquals("https://conexao.vercel.app", response.headers().firstValue("Access-Control-Allow-Origin").orElseThrow());
+
+            HttpResponse<String> customDomain = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/health"))
+                    .header("Origin", "https://www.conexaosolidaria.org").GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals("https://www.conexaosolidaria.org",
+                    customDomain.headers().firstValue("Access-Control-Allow-Origin").orElseThrow());
         }
     }
 
     @Test
     void preflightHasNoBodyAndOnlyEchoesAllowedOrigin() throws Exception {
         int port = freePort();
-        try (ApplicationServer server = new ApplicationServer(port, "https://conexao.vercel.app")) {
+        try (ApplicationServer server = new ApplicationServer(port,
+                "https://conexao.vercel.app,https://www.conexaosolidaria.org")) {
             server.start();
             HttpRequest allowed = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/ofertas"))
                     .header("Origin", "https://conexao.vercel.app")

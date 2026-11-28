@@ -1,9 +1,4 @@
-const configuredApiBase = (document.body.dataset.apiBase || "").trim();
-const isLocalFrontend = ["localhost", "127.0.0.1"].includes(
-  window.location.hostname,
-);
-const API_BASE_URL = (configuredApiBase || (isLocalFrontend ? "http://localhost:8080" : ""))
-  .replace(/\/+$/, "");
+const API_BASE_URL = window.CONEXAO_API_BASE_URL;
 const TOKEN_KEY = "conexaoSolidariaToken";
 const state = {
   token: localStorage.getItem(TOKEN_KEY),

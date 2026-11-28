@@ -1,6 +1,23 @@
 // The API URL is centralized here. Only loopback development pages can override it.
+const PRODUCTION_API_URL = "https://trabalhopratico-eng-software.onrender.com";
+const configuredProductionUrl = document.body.dataset.apiBase?.trim();
+let configuredProductionHost = "";
+let configuredProductionProtocol = "";
+try {
+  const parsedProductionUrl = new URL(configuredProductionUrl);
+  configuredProductionHost = parsedProductionUrl.hostname;
+  configuredProductionProtocol = parsedProductionUrl.protocol;
+} catch {
+  // Fall back to the production API URL below if stale markup is invalid.
+}
+
 const API_CONFIGURATION = Object.freeze({
-  productionBaseUrl: document.body.dataset.apiBase,
+  // Ignore stale HTML deployments that still contain a localhost API URL.
+  productionBaseUrl:
+    configuredProductionHost === "trabalhopratico-eng-software.onrender.com" &&
+    configuredProductionProtocol === "https:"
+      ? configuredProductionUrl
+      : PRODUCTION_API_URL,
   developmentBaseUrl: "http://localhost:8080",
 });
 

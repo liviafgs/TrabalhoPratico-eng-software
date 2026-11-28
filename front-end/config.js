@@ -1,6 +1,6 @@
 // The API URL is centralized here. Only loopback development pages can override it.
 const API_CONFIGURATION = Object.freeze({
-  productionBaseUrl: "https://trabalhopratico-eng-software.onrender.com",
+  productionBaseUrl: document.body.dataset.apiBase,
   developmentBaseUrl: "http://localhost:8080",
 });
 

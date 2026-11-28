@@ -20,6 +20,9 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -48,10 +51,35 @@ public class DatabaseStore {
             throw new IllegalStateException("Nao foi possivel carregar a configuracao do banco.", e);
         }
 
-        return new DatabaseStore(
-                setting("DB_URL", "spring.datasource.url", properties),
-                setting("DB_USERNAME", "spring.datasource.username", properties),
-                setting("DB_PASSWORD", "spring.datasource.password", properties));
+        String explicitUrl = firstSetting("DB_URL", null);
+        String databaseUrl = System.getenv("DATABASE_URL");
+        String url = explicitUrl != null ? explicitUrl
+                : databaseUrl != null && !databaseUrl.isBlank() ? null
+                : properties.getProperty("spring.datasource.url");
+        String username = firstSetting("DB_USERNAME", properties.getProperty("spring.datasource.username"));
+        String password = firstSetting("DB_PASSWORD", properties.getProperty("spring.datasource.password"));
+
+        if ((databaseUrl != null && !databaseUrl.isBlank()) && (explicitUrl == null || explicitUrl.isBlank())) {
+            URI uri = URI.create(databaseUrl.replaceFirst("^postgres://", "postgresql://"));
+            url = "jdbc:postgresql://" + uri.getHost()
+                    + (uri.getPort() < 0 ? "" : ":" + uri.getPort()) + uri.getRawPath();
+            if (uri.getRawQuery() != null) url += "?" + uri.getRawQuery();
+            if (uri.getRawUserInfo() != null) {
+                String[] credentials = uri.getRawUserInfo().split(":", 2);
+                username = decode(credentials[0]);
+                password = credentials.length > 1 ? decode(credentials[1]) : "";
+            }
+        }
+
+        if (url == null || url.isBlank()) {
+            String host = firstSetting("PGHOST", "localhost");
+            String port = firstSetting("PGPORT", "5432");
+            String database = firstSetting("PGDATABASE", "conexao_solidaria");
+            url = "jdbc:postgresql://" + host + ":" + port + "/" + database;
+        }
+        username = firstSetting("PGUSER", username);
+        password = firstSetting("PGPASSWORD", password);
+        return new DatabaseStore(url, username, password);
     }
 
     public void migrate() {
@@ -123,11 +151,13 @@ public class DatabaseStore {
         return DriverManager.getConnection(url, username, password);
     }
 
-    private static String setting(String environmentName, String propertyName, Properties properties) {
-        String environmentValue = System.getenv(environmentName);
-        return environmentValue == null || environmentValue.isBlank()
-                ? properties.getProperty(propertyName)
-                : environmentValue;
+    private static String firstSetting(String environmentName, String fallback) {
+        String value = System.getenv(environmentName);
+        return value == null || value.isBlank() ? fallback : value;
+    }
+
+    private static String decode(String value) {
+        return URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
     }
 
     private static String normalizeUrl(String url) {

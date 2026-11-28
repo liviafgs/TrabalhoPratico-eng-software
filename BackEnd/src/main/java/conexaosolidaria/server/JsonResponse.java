@@ -14,6 +14,11 @@ public final class JsonResponse {
     }
 
     public static void send(HttpExchange exchange, int statusCode, Object body) throws IOException {
+        if (statusCode == 204 || statusCode == 304) {
+            exchange.sendResponseHeaders(statusCode, -1);
+            exchange.close();
+            return;
+        }
         byte[] bytes = toJson(body).getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
         exchange.sendResponseHeaders(statusCode, bytes.length);

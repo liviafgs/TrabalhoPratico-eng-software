@@ -1,4 +1,9 @@
-const API_BASE_URL = document.body.dataset.apiBase || "http://localhost:8080";
+const configuredApiBase = (document.body.dataset.apiBase || "").trim();
+const isLocalFrontend = ["localhost", "127.0.0.1"].includes(
+  window.location.hostname,
+);
+const API_BASE_URL = (configuredApiBase || (isLocalFrontend ? "http://localhost:8080" : ""))
+  .replace(/\/+$/, "");
 const TOKEN_KEY = "conexaoSolidariaToken";
 const state = {
   token: localStorage.getItem(TOKEN_KEY),
@@ -41,6 +46,9 @@ function setFormBusy(form, busy, label = "Enviando...") {
 }
 
 async function api(path, options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("A URL da API não está configurada para este site.");
+  }
   const headers = { Accept: "application/json" };
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (options.auth !== false && state.token)

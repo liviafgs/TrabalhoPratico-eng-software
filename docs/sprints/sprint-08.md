@@ -12,7 +12,7 @@ Executar a validação final do sistema, corrigir defeitos identificados, verifi
 Resultado documentado a partir do repositório:
 Testes automatizados existentes: 66 testes, distribuídos em 9 classes.
 Último resultado documentado (Sprint 7, 13/11/2026): 66 aprovados, 0 falhas, 0 erros e 0 ignorados. Esse resultado é histórico; uma nova execução na Sprint 8 não está comprovada nesta documentação.
-Front-end: há uma implementação em `front-end/app.js` que usa `fetch`, a URL-base `http://localhost:8080`, e token Bearer para chamadas autenticadas. A presença do código não comprova que todos os fluxos estejam funcionando ponta a ponta.
+Front-end: `front-end/app.js` seleciona a API do Render fora de loopback e mantém o padrão `http://localhost:8080` somente para desenvolvimento local; usa `fetch` e token Bearer para chamadas autenticadas. A presença do código não comprova que todos os fluxos estejam funcionando ponta a ponta.
 Integração com PostgreSQL: não validada nesta documentação. A Sprint 7 registrou problema de credenciais; a configuração atual precisa ser testada com banco e credenciais reais.
 Fluxo completo cadastro → oferta → solicitação → retirada com front-end, back-end e PostgreSQL reais: não há evidência de execução completa anexada.
 Defeitos da Sprint 8: não há registro verificável de defeitos e retestes no material consultado. Caso tenham sido encontrados, devem ser registrados.
@@ -36,7 +36,7 @@ Evidências	Link da tag `sprint-08` (a criar) — `docs/testes/evidencias/`	Arqu
 4. Incremento da aplicação web — 1,0 ponto
 O que foi implementado ou evoluído
 No estado do código presente no material consultado, foi identificada uma implementação de front-end em `front-end/app.js` que:
-define a URL-base da API (padrão `http://localhost:8080`);
+define a URL da API centralmente em `resolveApiBaseUrl()` (`app.js` usa o Render em produção; localhost somente no frontend local);
 realiza requisições HTTP com `fetch`;
 envia cabeçalho `Authorization: Bearer` quando existe token;
 trata falhas de conexão e respostas HTTP de erro;

@@ -121,7 +121,7 @@ flowchart TB
 - **Decisão:** O frontend é composto por HTML, CSS e JavaScript. O `app.js` contém integração HTTP (`fetch`) com a API, token Bearer e tratamento de erros; o `script.js` ainda contém uma implementação/protótipo de estado local.
 - **Requisitos/atributos de qualidade:** `RNF-06` (usabilidade), `RNF-07` (acessibilidade), `RNF-08` (compatibilidade) e `RNF-09` (responsividade).
 - **Consequências e trade-offs:** A interface pode ser executada sem um processo de build de framework frontend. A integração HTTP está presente no código, mas os fluxos completos e a persistência compartilhada devem ser comprovados com testes ponta a ponta.
-- **Evidência no repositório:** `front-end/index.html`, `front-end/style.css` e `front-end/script.js`; há chamadas `fetch` em `front-end/app.js`, usando a URL-base configurável pelo atributo `data-api-base` no HTML. O funcionamento integrado ainda requer evidência de execução.
+- **Evidência no repositório:** `front-end/index.html`, `front-end/style.css` e `front-end/app.js`; `resolveApiBaseUrl()` fixa o backend Render fora de loopback e permite override local, enquanto o wrapper `api()` envia Bearer token quando disponível e centraliza as chamadas `fetch`. O `script.js` permanece como protótipo local sem integração com a API.
 
 ## 6. Implantação e execução
 

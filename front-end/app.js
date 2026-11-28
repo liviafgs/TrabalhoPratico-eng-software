@@ -1,4 +1,18 @@
-const API_BASE_URL = window.CONEXAO_API_BASE_URL;
+const API_BASE_URL = resolveApiBaseUrl(
+  window.location.hostname,
+  window.location.search,
+);
+
+function resolveApiBaseUrl(hostname, search) {
+  const isLocalFrontend = ["localhost", "127.0.0.1"].includes(hostname);
+  if (!isLocalFrontend) {
+    return "https://trabalhopratico-eng-software.onrender.com";
+  }
+
+  const localOverride = new URLSearchParams(search).get("apiBase");
+  return (localOverride || "http://localhost:8080").replace(/\/+$/, "");
+}
+
 const TOKEN_KEY = "conexaoSolidariaToken";
 const state = {
   token: localStorage.getItem(TOKEN_KEY),

@@ -10,7 +10,10 @@ function resolveApiBaseUrl(hostname, search) {
   }
 
   const localOverride = new URLSearchParams(search).get("apiBase");
-  return (localOverride || "http://localhost:8080").replace(/\/+$/, "");
+
+  return (
+    localOverride || "https://trabalhopratico-eng-software.onrender.com"
+  ).replace(/\/+$/, "");
 }
 
 const TOKEN_KEY = "conexaoSolidariaToken";

@@ -17,7 +17,6 @@
 |Letícia Cristhinie Alexandre | @Letícia-Cristhinie | Front-end | ---
 |Lívia Fagundes dos Santos | @liviafgs | Front-end | Documentações
 |Raíssa Fernandes | @raissafernandesdesouza | Back-end | Documentações
-|Rawany Mendonça | @rawanymendonca | Back-end | ---
 
 ## **2. Resumo da solução:**
 **Problema:** Comércios como supermercados, restaurantes e padarias podem possuir alimentos excedentes que ainda estão próprios para consumo, mas que não serão comercializados. Ao mesmo tempo, instituições de caridade precisam de alimentos para atender pessoas em situação de vulnerabilidade. A falta de uma forma organizada de conectar esses dois públicos pode dificultar as doações e contribuir para o desperdício de alimentos.

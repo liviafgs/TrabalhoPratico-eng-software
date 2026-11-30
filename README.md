@@ -18,7 +18,7 @@
 | Nome completo | Usuário no GitHub | Responsabilidade principal | Outras contribuições |
 |---|---|---|---|
 | Letícia Cristhinie Alexandre | @Letícia-Cristhinie | Desenvolvimento do front-end | Ajustes na interface e documentação das sprints |
-| Lívia Fagundes dos Santos | @liviafgs | Desenvolvimento do front-end | Documentação e organização do projeto |
+| Lívia Fagundes dos Santos | @liviafgs | Scrum Master | Desenvolvimento do front-end, documentação e organização do projeto |
 | Raíssa Fernandes | @raissafernandesdesouza | Desenvolvimento do back-end | Arquitetura, persistência de dados, documentação, rastreabilidade e registro de uso de IA |
 
 ## 2. Resumo da solução
@@ -100,6 +100,8 @@ Cada sprint possui valor de 2,5 pontos, distribuídos entre quatro dimensões:
 
 O desenvolvimento do Conexão Solidária foi acompanhado por documentação das sprints, organização do repositório, evolução do código e registros das decisões técnicas.
 
+A organização e o acompanhamento das atividades da equipe também contaram com a atuação de Lívia Fagundes dos Santos como Scrum Master.
+
 Os documentos de cada sprint apresentam o desenvolvimento realizado e os artefatos relacionados à respectiva etapa.
 
 ## 6. Estrutura do repositório
@@ -110,6 +112,7 @@ A organização do repositório está dividida entre o código-fonte da aplicaç
 TrabalhoPratico-eng-software/
 │
 ├── README.md
+├── Dockerfile
 │
 ├── BackEnd/
 │   ├── pom.xml
@@ -169,6 +172,8 @@ TrabalhoPratico-eng-software/
 │       ├── sprint-06.md
 │       ├── sprint-07.md
 │       └── sprint-08.md
+│
+├── slides/
 │
 └── modelaem/
     └── modelagem.md
@@ -274,7 +279,7 @@ O projeto possui classes de testes relacionadas a cadastro, demandas, histórico
 
 A aplicação possui uma versão publicada no Vercel:
 
-[Conexão Solidária — Acessar aplicação](https://trabalho-pratico-eng-software-em8nwcm60-liviafgs.vercel.app/)
+[Conexão Solidária — Acessar aplicação](https://trabalho-pratico-eng-software.vercel.app/)
 
 Para executar o back-end localmente, siga as instruções de configuração do PostgreSQL e inicialização descritas nesta seção.
 

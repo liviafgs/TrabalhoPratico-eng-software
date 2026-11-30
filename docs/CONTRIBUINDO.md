@@ -23,10 +23,11 @@ A participação dos integrantes deve ser registrada de acordo com as atividades
 
 **Lívia Fagundes dos Santos**
 
-- Participou da elaboração e atualização da documentação do projeto.
-- Auxiliou no desenvolvimento e nos ajustes do front-end.
+- Foi responsável pela organização e acompanhamento das atividades e entregas das sprints, desempenhando funções relacionadas à Scrum Master.
+- Participou ativamente do desenvolvimento e dos ajustes do front-end.
 - Foi responsável pela publicação e configuração do front-end em ambiente de produção.
-- Colaborou com as demais integrantes na organização das entregas e na conclusão das atividades das sprints.
+- Elaborou, organizou e atualizou documentações do projeto.
+- Conduziu e realizou grande parte das entregas das sprints, contribuindo para o andamento e a conclusão das atividades do projeto.
 
 **Rawany Medonça**
 

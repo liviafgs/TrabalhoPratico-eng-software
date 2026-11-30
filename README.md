@@ -8,7 +8,7 @@
 |Turma/semestre | Engenharia de Software — 2026/2.
 |Professor | Prof. Johnatan Oliveira.
 |Link para o projeto no GitHub | https://github.com/liviafgs/TrabalhoPratico-eng-software  |
-|Link da aplicação publicada | [https://trabalho-pratico-eng-software-em8nwcm60-liviafgs.vercel.app/)]
+|Link da aplicação publicada | https://trabalho-pratico-eng-software.vercel.app/ |
 |Link do vídeo final | [em andamento]
 
 ## **Integrantes:**

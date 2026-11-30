@@ -10,7 +10,7 @@
 | Professor | Prof. Johnatan Oliveira |
 | Link do GitHub | https://github.com/liviafgs/TrabalhoPratico-eng-software |
 | Link do GitHub Project | https://github.com/users/liviafgs/projects/3 |
-| Link da aplicação publicada | https://trabalho-pratico-eng-software-em8nwcm60-liviafgs.vercel.app/ |
+| Link da aplicação publicada | https://trabalho-pratico-eng-software.vercel.app/ |
 | Link do vídeo final | A inserir após a publicação do vídeo no YouTube |
 
 ### Integrantes

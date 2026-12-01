@@ -26,16 +26,20 @@
 ## Slides e vídeo
 
 - [x] Slides colocados em `slides/`, preferencialmente também em PDF.
-- [ ] Link do YouTube registrado no `README.md` e em `docs/entrega-final.md`.
-- [ ] Vídeo público ou não listado e acessível sem solicitar permissão.
-- [ ] Duração máxima de 10 minutos.
-- [ ] Pelo menos um aluno aparece no vídeo.
-- [ ] A tela e os textos compartilhados estão legíveis.
-- [ ] A apresentação começa mostrando a documentação e o repositório.
-- [ ] As principais funcionalidades são executadas, não apenas descritas.
-- [ ] A versão demonstrada corresponde à tag `versao-final`.
+- [x] Link do YouTube registrado no `README.md` e em `docs/entrega-final.md`.
+- [x] Vídeo público ou não listado e acessível sem solicitar permissão.
+- [x] Duração máxima de 10 minutos.
+- [x] Pelo menos um aluno aparece no vídeo.
+- [x] A tela e os textos compartilhados estão legíveis.
+- [x] A apresentação começa mostrando a documentação e o repositório.
+- [x] As principais funcionalidades são executadas, não apenas descritas.
+- [x] A versão demonstrada corresponde à tag `versao-final`.
 
 ## Antes de enviar
 
 - [x] Executar `python scripts/validar_repositorio.py`.
 - [x] Abrir a tag `versao-final` no GitHub e conferir como o professor verá a entrega.
+
+
+
+

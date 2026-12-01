@@ -11,7 +11,7 @@
 | Link do GitHub | https://github.com/liviafgs/TrabalhoPratico-eng-software |
 | Link do GitHub Project | https://github.com/users/liviafgs/projects/3 |
 | Link da aplicação publicada | https://trabalho-pratico-eng-software.vercel.app/ |
-| Link do vídeo final | A inserir após a publicação do vídeo no YouTube |
+| Link do vídeo final | https://youtu.be/fZmp-fqvwFU?is=8WnA_zEiTBZhvkmk |
 
 ### Integrantes
 
@@ -347,7 +347,7 @@ O vídeo final deverá possuir duração máxima de 10 minutos e contemplar:
 
 Não é necessário que todos os integrantes apareçam na apresentação.
 
-**Link do vídeo:** A inserir após a publicação no YouTube.
+**Link do vídeo:** [`Vídeo no youtube.`](https://youtu.be/fZmp-fqvwFU?is=8WnA_zEiTBZhvkmk)
 
 **Tag da entrega final:** `versao-final`
 
